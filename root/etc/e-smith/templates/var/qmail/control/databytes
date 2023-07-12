@@ -1,0 +1,1 @@
+{ $DB->get('qmail')->prop('MaxMessageSize') || "0"; }

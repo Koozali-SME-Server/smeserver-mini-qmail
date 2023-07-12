@@ -1,0 +1,7 @@
+{
+    # vim: ft=perl:
+    return '# No local delivery'
+	 unless ($props{EmailForward} =~ /^(local|both)$/);
+
+    return './Maildir/';
+}

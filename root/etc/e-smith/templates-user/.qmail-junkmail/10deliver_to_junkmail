@@ -1,0 +1,2 @@
+| [ -d ./Maildir/.junkmail/ ] || /var/qmail/bin/maildirmake ./Maildir/.junkmail/
+./Maildir/.junkmail/

@@ -1,0 +1,5 @@
+{
+    ($EmailUnknownUser eq "returntosender") ?
+	    "| bouncesaying 'Recipient unknown'" :
+	    "$EmailUnknownUser";
+}
