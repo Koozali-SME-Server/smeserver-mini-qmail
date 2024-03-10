@@ -1,6 +1,6 @@
-# Makefile for source rpm: e-smith-qmail
+# Makefile for source rpm: smeserver-qmail
 # $Id: Makefile,v 1.1 2016/02/05 21:46:43 stephdl Exp $
-NAME := e-smith-qmail
+NAME := smeserver-qmail
 SPECFILE = $(firstword $(wildcard *.spec))
 
 define find-makefile-common

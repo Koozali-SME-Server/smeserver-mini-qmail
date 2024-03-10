@@ -1,10 +1,10 @@
 # $Id: e-smith-qmail.spec,v 1.17 2022/04/06 04:38:59 jpp Exp $
 
 Summary: startup scripts for Dan Bernstein's qmail package
-%define name e-smith-qmail
+%define name smeserver-qmail
 Name: %{name}
 %define version 2.6.0
-%define release 15
+%define release 16
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -27,6 +27,9 @@ Obsoletes: qmail-workaround
 AutoReqProv: no
 
 %changelog
+* Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-16.sme
+- Rename to smeserver-qmail [SME: 12359]
+
 * Wed Jul 12 2023 cvs2git.sh aka Brian Read <brianr@koozali.org> 2.6.0-15.sme
 - Roll up patches and move to git repo [SME: 12338]
 
@@ -390,6 +393,7 @@ AutoReqProv: no
 - [1.1.0-01]
 - initial release
 
+Provides: e-smith-qmail
 %description
 Startup scripts for Dan Bernstein's qmail package.
 
