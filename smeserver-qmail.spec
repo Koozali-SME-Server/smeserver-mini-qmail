@@ -4,7 +4,7 @@ Summary: startup scripts for Dan Bernstein's qmail package
 %define name smeserver-qmail
 Name: %{name}
 %define version 11.0.0
-%define release 1
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -12,13 +12,13 @@ Group: Networking/Daemons
 Source: %{name}-%{version}.tar.xz
 
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
-BuildRequires: e-smith-devtools >= 1.13.0-04
+BuildRequires: smeserver-devtools >= 1.13.0-04
 BuildArchitectures: noarch
 Requires: qmail
 Requires: dot-forward
 Requires: fastforward
 Requires: runit
-Requires: e-smith-email
+Requires: smeserver-email
 Requires: qmail >= 1.03-17
 Provides: e-smith-mta
 Conflicts: runit < 1.7
@@ -28,6 +28,9 @@ Provides: e-smith-qmail
 AutoReqProv: no
 
 %changelog
+* Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-2.sme
+- Change Requires: e-smith- to Requires:smeserver-
+
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
 - Update Release and Version to base version and 1st release for SME11 [SME: 12518]
 - Move Provides: from after Changelog 
