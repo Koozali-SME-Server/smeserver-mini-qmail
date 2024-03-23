@@ -24,11 +24,14 @@ Provides: e-smith-mta
 Conflicts: runit < 1.7
 Obsoletes: qmail-initscripts
 Obsoletes: qmail-workaround
+Provides: e-smith-qmail
 AutoReqProv: no
 
 %changelog
 * Sat Mar 23 2024 Brian Read <brianr@koozali.org>11.0.0-1.sme
 - Update Release and Version to base version and 1st release for SME11 [SME: 12518]
+- Move Provides: from after Changelog 
+
 
 * Mon Mar 11 2024 rename-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 2.6.0-16.sme
 - Rename to smeserver-qmail [SME: 12359]
@@ -396,7 +399,6 @@ AutoReqProv: no
 - [1.1.0-01]
 - initial release
 
-Provides: e-smith-qmail
 %description
 Startup scripts for Dan Bernstein's qmail package.
 
