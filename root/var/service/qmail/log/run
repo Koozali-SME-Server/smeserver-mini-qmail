@@ -24,7 +24,7 @@
 NUM=$(/sbin/e-smith/db configuration getprop qmail KeepLogFiles)
 
 exec					\
-    /usr/local/bin/setuidgid qmaill	\
-    /usr/local/bin/multilog t s5000000	\
+    /usr/bin/setuidgid qmaill	\
+    /usr/bin/multilog t s5000000	\
     n${NUM:-10}			\
     /var/log/qmail
