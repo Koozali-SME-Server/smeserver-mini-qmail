@@ -38,7 +38,7 @@ foreach (qw(
 	host-delete
 	host-modify
 	post-upgrade
-	e-smith-qmail-update
+	smeserver-qmail-update
 	));
 }
 
@@ -58,7 +58,7 @@ foreach (qw(
 	host-delete
 	host-modify
 	post-upgrade
-	e-smith-qmail-update
+	smeserver-qmail-update
 	));
 }
 
@@ -211,9 +211,9 @@ $event = "ip-change";
 safe_symlink("sighup", "root/etc/e-smith/events/$event/services2adjust/qmail");
 
 #--------------------------------------------------
-# actions for e-smith-qmail-update event:
+# actions for smeserver-qmail-update event:
 #--------------------------------------------------
-$event = "e-smith-qmail-update";
+$event = "smeserver-qmail-update";
 
 safe_symlink("restart", "root/etc/e-smith/events/$event/services2adjust/qmail");
 event_link("systemd-reload", $event, "89");
