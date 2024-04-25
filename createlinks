@@ -9,6 +9,8 @@ use File::Path;
 
 
 foreach (qw(
+		badmailfrom
+		badrcptto
 		bouncefrom
 		bouncehost
 	   	concurrencylocal
@@ -41,6 +43,20 @@ foreach (qw(
 	smeserver-qmail-update
 	));
 }
+
+templates2events("/var/qmail/control/badrcptto", qw(
+                        user-create
+                        user-delete
+                        user-modify
+                        group-create
+                        group-delete
+                        group-modify
+                        pseudonym-create
+                        pseudonym-delete
+                        pseudonym-modify
+        ));
+}
+
 
 foreach (qw(
     /var/qmail/alias/.qmail-default
