@@ -6,7 +6,7 @@ use File::Path;
 
 # email-conf - console-save, bootstrap-console-save, domain-create, domain-delete,
 # ip-change, email-update, host-create, host-delete, host-modify, post-upgrade
-
+# rcpthosts template was in smeserver qpsmtpd, and not used if qpsmtpd in use anymore 
 
 foreach (qw(
 		badmailfrom
@@ -29,31 +29,31 @@ foreach (qw(
 		virtualdomains
 	))
 {
-    templates2events("/var/qmail/control/$_", qw(
-	console-save
-	bootstrap-console-save
-	domain-create
-	domain-delete
-	ip-change
-	email-update
-	host-create
-	host-delete
-	host-modify
-	post-upgrade
-	smeserver-qmail-update
-	));
-}
+  templates2events("/var/qmail/control/$_", qw(
+            console-save
+            bootstrap-console-save
+            domain-create
+            domain-delete
+            ip-change
+            email-update
+            host-create
+            host-delete
+            host-modify
+            post-upgrade
+            smeserver-qmail-update
+      ));
 
-templates2events("/var/qmail/control/badrcptto", qw(
-                        user-create
-                        user-delete
-                        user-modify
-                        group-create
-                        group-delete
-                        group-modify
-                        pseudonym-create
-                        pseudonym-delete
-                        pseudonym-modify
+
+  templates2events("/var/qmail/control/badrcptto", qw(
+            user-create
+            user-delete
+            user-modify
+            group-create
+            group-delete
+            group-modify
+            pseudonym-create
+            pseudonym-delete
+            pseudonym-modify
         ));
 }
 

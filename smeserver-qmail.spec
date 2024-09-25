@@ -4,7 +4,7 @@ Summary: startup scripts for Dan Bernstein's qmail package
 %define name smeserver-qmail
 Name: %{name}
 %define version 11.0.0
-%define release 7
+%define release 8
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -29,7 +29,7 @@ Provides: e-smith-qmail
 AutoReqProv: no
 
 %changelog
-* Thu Apr 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-7.sme
+* Thu Apr 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-8.sme
 - move qmail template from qpsmtpd [SME: 9492]
   badrcptto,badmailfrom,rcpthosts are for qmail-smtpd, they were used by qpsmtpd
   as a direct remplacement, some file override them now, moving to qmail 
