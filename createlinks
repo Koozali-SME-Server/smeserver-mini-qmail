@@ -43,8 +43,9 @@ foreach (qw(
             smeserver-qmail-update
       ));
 
+}
 
-  templates2events("/var/qmail/control/badrcptto", qw(
+templates2events("/var/qmail/control/badrcptto", qw(
             user-create
             user-delete
             user-modify
@@ -55,7 +56,7 @@ foreach (qw(
             pseudonym-delete
             pseudonym-modify
         ));
-}
+
 
 
 foreach (qw(
