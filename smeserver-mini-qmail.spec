@@ -1,10 +1,10 @@
 # $Id: e-smith-qmail.spec,v 1.17 2022/04/06 04:38:59 jpp Exp $
 
 Summary: startup scripts for Dan Bernstein's qmail package
-%define name smeserver-qmail
+%define name smeserver-mini-qmail
 Name: %{name}
-%define version 11.0.0
-%define release 8
+%define version 11.0.1
+%define release 1
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -14,21 +14,26 @@ Source: %{name}-%{version}.tar.xz
 BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildRequires: smeserver-devtools >= 1.13.0-04
 BuildArchitectures: noarch
-Requires: qmail
-Requires: dot-forward
+Requires: mini-qmail
+#those two one will requires qmail rpm, should either change their requirement to a binary 
+# or make this rpm or mini-qmail provides qmail
+# first option is cleaner
+Requires: dot-forward   
 Requires: fastforward
-Requires: runit
 Requires: smeserver-email
-Requires: qmail >= 1.03-17
 Provides: smeserver-mta
 Provides: e-smith-mta
-Conflicts: runit < 1.7
 Obsoletes: qmail-initscripts
 Obsoletes: qmail-workaround
+Provides:  smeserver-qmail = %{version}-%{release}
+Obsoletes: smeserver-qmail < %{version}-%{release}
 Provides: e-smith-qmail
 AutoReqProv: no
 
 %changelog
+* Tue Dec 03 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-1.sme
+- initial release of smeserver-mini-qmail from former smeserver-qmail [SME: ]
+
 * Thu Apr 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-8.sme
 - move qmail template from qpsmtpd [SME: 9492]
   badrcptto,badmailfrom,rcpthosts are for qmail-smtpd, they were used by qpsmtpd
