@@ -15,9 +15,6 @@ BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildRequires: smeserver-devtools >= 1.13.0-04
 BuildArchitectures: noarch
 Requires: mini-qmail
-#those two one will requires qmail rpm, should either change their requirement to a binary 
-# or make this rpm or mini-qmail provides qmail
-# first option is cleaner
 Requires: dot-forward   
 Requires: fastforward
 Requires: smeserver-email
@@ -32,7 +29,16 @@ AutoReqProv: no
 
 %changelog
 * Tue Dec 03 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-1.sme
-- initial release of smeserver-mini-qmail from former smeserver-qmail [SME: ]
+- initial release of smeserver-mini-qmail from former smeserver-qmail
+  . only for final delivery or forward behind qpsmtpd and postfix
+  . set /var/qmail/control/qmqpservers server file
+  . set junkmail delivery to dovecot-lda
+  . we only need configs idhost, qmqpservers, me, defaultdomain, plusdomain, rcpthosts
+  . removing controls badrcptto,helohost,smtproutes,rcpthosts,badmailfrom,databytes,bouncefrom,
+  bouncehost,concurrencylocal,concurrencyremote,doublebouncehost,doublebounceto,envnoathost
+  . removing /var/qmail/users
+  . removing alias
+  . cleaning actions scripts (TODO: move pseudonym-cleanup to smeserver-email)
 
 * Thu Apr 25 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.0-8.sme
 - move qmail template from qpsmtpd [SME: 9492]
@@ -442,16 +448,7 @@ rm -rf $RPM_BUILD_ROOT
 (cd root ; find . -depth -print | cpio -dump $RPM_BUILD_ROOT)
 rm -f %{name}-%{version}-%{release}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
-    --dir '/var/service/qmail' 'attr(1755,root,root)' \
-    --file '/var/service/qmail/down' 'attr(0644,root,root)' \
-    --file '/var/service/qmail/run' 'attr(0755,root,root)' \
-    --file '/var/service/qmail/control/1' 'attr(0750,root,root)' \
-    --dir '/var/service/qmail/supervise' 'attr(0700,root,root)' \
-    --dir '/var/service/qmail/log' 'attr(0755,root,root)' \
-    --file '/var/service/qmail/log/run' 'attr(0755,root,root)' \
-    --dir '/var/service/qmail/log/supervise' 'attr(0700,root,root)' \
     --dir '/var/log/qmail' 'attr(2750,qmaill,nofiles)' \
-    --dir '/var/qmail/alias' 'attr(2755,alias,qmail)' \
     > %{name}-%{version}-%{release}-filelist
 echo "%doc COPYING" >> %{name}-%{version}-%{release}-filelist
 
@@ -461,6 +458,10 @@ rm -rf $RPM_BUILD_ROOT
 %pre
 %preun
 %post
+rm /var/qmail/control/{helohost,smtproutes,rcpthosts,badrcptto,badmailfrom,databytes,bouncefrom,bouncehost,concurrencylocal,concurrencyremote,doublebouncehost,doublebounceto,envnoathost} -f 
+rm -rf /var/qmail/users
+rm -rf /var/qmail/alias/*
+
 %postun
 
 %files -f %{name}-%{version}-%{release}-filelist
