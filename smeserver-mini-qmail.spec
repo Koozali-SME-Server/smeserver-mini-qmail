@@ -29,7 +29,7 @@ AutoReqProv: no
 
 %changelog
 * Tue Dec 03 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-1.sme
-- initial release of smeserver-mini-qmail from former smeserver-qmail
+- initial release of smeserver-mini-qmail from former smeserver-qmail [SME: 12793]
   . only for final delivery or forward behind qpsmtpd and postfix
   . set /var/qmail/control/qmqpservers server file
   . set junkmail delivery to dovecot-lda

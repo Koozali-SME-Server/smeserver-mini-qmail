@@ -1,0 +1,4 @@
+{
+  # mini-qmail does not run as service, this is configuration
+  $DB->set_prop("qmail", "type", "configuration") if  ${qmail}{type} eq "service";
+}
