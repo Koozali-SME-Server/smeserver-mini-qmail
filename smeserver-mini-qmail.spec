@@ -4,7 +4,7 @@ Summary: startup scripts for Dan Bernstein's qmail package
 %define name smeserver-mini-qmail
 Name: %{name}
 %define version 11.0.1
-%define release 1
+%define release 2
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -15,6 +15,7 @@ BuildRoot: /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildRequires: smeserver-devtools >= 1.13.0-04
 BuildArchitectures: noarch
 Requires: mini-qmail
+Obsoletes: qmail
 Requires: dot-forward   
 Requires: fastforward
 Requires: smeserver-email
@@ -28,7 +29,7 @@ Provides: e-smith-qmail
 AutoReqProv: no
 
 %changelog
-* Tue Dec 03 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-1.sme
+* Tue Dec 03 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-2.sme
 - initial release of smeserver-mini-qmail from former smeserver-qmail [SME: 12793]
   . only for final delivery or forward behind qpsmtpd and postfix
   . set /var/qmail/control/qmqpservers server file
@@ -449,7 +450,9 @@ rm -rf $RPM_BUILD_ROOT
 rm -f %{name}-%{version}-%{release}-filelist
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT \
     --dir '/var/log/qmail' 'attr(2750,qmaill,nofiles)' \
-    > %{name}-%{version}-%{release}-filelist
+    --ignoredir /var/qmail/alias \
+    --ignoredir  /var/qmail/control \
+  > %{name}-%{version}-%{release}-filelist
 echo "%doc COPYING" >> %{name}-%{version}-%{release}-filelist
 
 %clean
