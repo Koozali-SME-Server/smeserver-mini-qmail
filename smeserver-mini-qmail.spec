@@ -4,7 +4,7 @@ Summary: startup scripts for Dan Bernstein's qmail package
 %define name smeserver-mini-qmail
 Name: %{name}
 %define version 11.0.1
-%define release 2
+%define release 3
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL
@@ -18,7 +18,7 @@ Requires: mini-qmail
 Obsoletes: qmail
 Requires: dot-forward   
 Requires: fastforward
-Requires: smeserver-email
+Requires: smeserver-email 
 Provides: smeserver-mta
 Provides: e-smith-mta
 Obsoletes: qmail-initscripts
@@ -29,6 +29,9 @@ Provides: e-smith-qmail
 AutoReqProv: no
 
 %changelog
+* Mon Dec 30 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-3.sme
+- move action pseudonym-cleanup and migrate 10AdminEmail to smeserver-email [SME: 12808]
+
 * Tue Dec 03 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-2.sme
 - initial release of smeserver-mini-qmail from former smeserver-qmail [SME: 12793]
   . only for final delivery or forward behind qpsmtpd and postfix

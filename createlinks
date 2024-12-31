@@ -45,7 +45,6 @@ $event = "console-save";
 #--------------------------------------------------
 $event = "bootstrap-console-save";
 
-event_link("pseudonym-cleanup", $event, "03");
 event_link("qmail-update-user", $event, "55");
 
 #--------------------------------------------------
@@ -70,28 +69,21 @@ $event = "domain-delete";
 $event = "email-update";
 
 event_link("qmail-update-user", $event, "03");
-event_link("pseudonym-cleanup", $event, "30");
 
 #--------------------------------------------------
 # actions for group-create event:
 #--------------------------------------------------
 $event = "group-create";
 
-event_link("pseudonym-cleanup", $event, "03");
-
 #--------------------------------------------------
 # actions for group-delete event:
 #--------------------------------------------------
 $event = "group-delete";
 
-event_link("pseudonym-cleanup", $event, "03");
-
 #--------------------------------------------------
 # actions for group-modify event:
 #--------------------------------------------------
 $event = "group-modify";
-
-event_link("pseudonym-cleanup", $event, "03");
 
 #--------------------------------------------------
 # actions for user-create event:
@@ -133,7 +125,6 @@ $event = "ip-change";
 # actions for smeserver-mini-qmail-update event:
 #--------------------------------------------------
 $event = "smeserver-mini-qmail-update";
-event_link("pseudonym-cleanup", $event, "03");
 
 #--------------------------------------------------
 # actions for pseudonym-{create,delete,modify}
@@ -142,7 +133,6 @@ foreach $event ( qw(pseudonym-create pseudonym-modify pseudonym-delete
 		    user-create user-modify user-delete
 		))
 {
-    event_link("pseudonym-cleanup", $event, "03");
     templates2events("/var/qmail/control/virtualdomains", $event);
 }
 
