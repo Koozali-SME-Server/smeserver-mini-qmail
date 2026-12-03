@@ -4,7 +4,7 @@ Summary: startup scripts for Dan Bernstein's qmail package
 %define name smeserver-mini-qmail
 Name: %{name}
 %define version 11.0.1
-%define release 3
+%define release 4
 Version: %{version}
 Release: %{release}%{?dist}
 License: GPL2.0
@@ -29,6 +29,9 @@ Provides: e-smith-qmail
 AutoReqProv: no
 
 %changelog
+* Wed Dec 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-4.sme
+- remove MaxMessageSize [SME: 13876]
+
 * Mon Dec 30 2024 Jean-Philippe Pialasse <jpp@koozali.org> 11.0.1-3.sme
 - move action pseudonym-cleanup and migrate 10AdminEmail to smeserver-email [SME: 12808]
 
